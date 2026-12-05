@@ -8,7 +8,7 @@ if [ "$(id -u)" -eq 0 ]; then
   exit 1
 fi
 
-sudo apt update
+sudo apt-get update || echo "Warning: some package sources failed to update; continuing."
 sudo apt install -y docker.io docker-compose-v2
 sudo systemctl enable --now docker
 
