@@ -1,0 +1,16 @@
+services:
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      # IPv4 only: reachable on your home network, not over public IPv6
+      - "0.0.0.0:8080:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/srv:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
